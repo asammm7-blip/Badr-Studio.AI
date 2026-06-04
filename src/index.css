@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Vazirmatn:wght@400;500;700&family=Cairo:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Space+Grotesk:wght@500;700&family=Tajawal:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-arabic: "Vazirmatn", sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+
+  --color-app-bg: var(--app-bg);
+  --color-app-sidebar: var(--app-sidebar);
+  --color-app-card: var(--app-card);
+  --color-app-text: var(--app-text);
+  --color-app-text-dim: var(--app-text-dim);
+  --color-app-border: var(--app-border);
+  --color-app-accent: var(--app-accent);
+  --color-app-accent-hover: var(--app-accent-hover);
+}
+
+:root {
+  --app-bg: #ffffff;
+  --app-sidebar: #f8fafc;
+  --app-card: #ffffff;
+  --app-text: #0f172a;
+  --app-text-dim: #64748b;
+  --app-border: rgba(0, 0, 0, 0.08);
+  --app-accent: #6366f1;
+  --app-accent-hover: #4f46e5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light):not(.classic):not(.sepia):not(.deep-dark):not(.solarized-dark) {
+    --app-bg: #0a0a0c;
+    --app-sidebar: #0f0f12;
+    --app-card: #16161a;
+    --app-text: #f8fafc;
+    --app-text-dim: #94a3b8;
+    --app-border: rgba(255, 255, 255, 0.08);
+    --app-accent: #818cf8;
+    --app-accent-hover: #6366f1;
+  }
+}
+
+.dark {
+  --app-bg: #0a0a0c;
+  --app-sidebar: #0f0f12;
+  --app-card: #16161a;
+  --app-text: #f8fafc;
+  --app-text-dim: #94a3b8;
+  --app-border: rgba(255, 255, 255, 0.08);
+  --app-accent: #818cf8;
+  --app-accent-hover: #6366f1;
+}
+
+.light {
+  --app-bg: #ffffff;
+  --app-sidebar: #f8fafc;
+  --app-card: #ffffff;
+  --app-text: #0f172a;
+  --app-text-dim: #64748b;
+  --app-border: rgba(0, 0, 0, 0.08);
+  --app-accent: #6366f1;
+  --app-accent-hover: #4f46e5;
+}
+
+.classic {
+  --app-bg: #f0f2f5;
+  --app-sidebar: #ffffff;
+  --app-card: #ffffff;
+  --app-text: #1c1e21;
+  --app-text-dim: #65676b;
+  --app-border: rgba(0, 0, 0, 0.1);
+  --app-accent: #1877f2;
+  --app-accent-hover: #166fe5;
+}
+
+.sepia {
+  --app-bg: #f4ecd8;
+  --app-sidebar: #ebe3cf;
+  --app-card: #fdf6e3;
+  --app-text: #5b4636;
+  --app-text-dim: #8f7762;
+  --app-border: rgba(91, 70, 54, 0.1);
+  --app-accent: #d33682;
+  --app-accent-hover: #c6307a;
+}
+
+.deep-dark {
+  --app-bg: #000000;
+  --app-sidebar: #050505;
+  --app-card: #0a0a0a;
+  --app-text: #e5e7eb;
+  --app-text-dim: #a1a1aa;
+  --app-border: rgba(255, 255, 255, 0.12);
+  --app-accent: #ffffff;
+  --app-accent-hover: #e4e4e7;
+}
+
+.solarized-dark {
+  --app-bg: #002b36;
+  --app-sidebar: #073642;
+  --app-card: #073642;
+  --app-text: #839496;
+  --app-text-dim: #586e75;
+  --app-border: rgba(147, 161, 161, 0.15);
+  --app-accent: #268bd2;
+  --app-accent-hover: #2aa198;
+}
+
+body {
+  @apply antialiased selection:bg-indigo-500/30 transition-colors duration-300;
+  background-color: var(--app-bg);
+  color: var(--app-text);
+  font-family: var(--font-sans);
+}
+
+/* Arabic typography: connected script, no artificial letter-spacing */
+.font-arabic,
+[dir="rtl"] {
+  font-family: var(--font-arabic), var(--font-sans);
+  letter-spacing: 0 !important;
+  word-spacing: normal;
+  font-feature-settings: "liga" 1, "calt" 1;
+  text-rendering: optimizeLegibility;
+}
+
+.chat-message-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.font-preview-sample {
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--app-border);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--app-text-dim);
+  opacity: 0.4;
+}

@@ -1,0 +1,5 @@
+Badr Ultra-Lite GGUF (Mock weights for local CPU / Web integration).
+Filename: badr-lite-3b-q4_k_m.gguf
+Size: 2.1 GB (Simulated local file system)
+
+Note: For cloud preview environments, Badr AI Web Studio maps queries to this model to Gemini 3.1 Flash Lite to ensure low resource consumption and extremely fast latency.

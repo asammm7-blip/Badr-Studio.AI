@@ -1,0 +1,5 @@
+Badr Fast Flash Llama (Mock weights for local CPU / Web integration).
+Filename: badr-flash-8b-q4_k_m.gguf
+Size: 4.8 GB (Simulated local file system)
+
+Note: For cloud preview environments, Badr AI Web Studio maps queries to this model to Gemini 3.5 Flash to ensure extremely quick thinking and response times, maintaining API compatibility with local Electron setups.
